@@ -48,7 +48,7 @@ Ownership is GitHub's native [code owners](https://docs.github.com/en/repositori
 /portals/global/freehire-search/ @jakob1379 @MadsLorentzen # unmaintained since 2026-11
 ```
 
-- **Portal lines are sorted by path.** CI fails a line that is out of order. Sorting spreads new lines across the file, so PRs adding different portals rarely touch the same spot.
+- **Portal lines are sorted by path.** CI fails a line that is out of order; [keep-sorted](https://github.com/google/keep-sorted) fixes the block between its markers: `keep-sorted .github/CODEOWNERS`. Sorting spreads new lines across the file, so PRs adding different portals rarely touch the same spot.
 - **The first line is the fallback.** The maintainers own everything not listed further down, including `.github/CODEOWNERS` itself. The last matching line wins, so a portal's own line overrides it.
 - **A portal can have several owners.** List them on one line. GitHub requests a review from all of them, and an approval from any one of them is enough. Several owners means a portal survives one of them going quiet, and new co-owners are welcome: open a PR adding your handle to the line.
 - **Owners get the Write role on this repo.** GitHub only requests reviews from owners who can write to the repo, so when your first portal merges, a maintainer invites you as an outside collaborator with Write on this repo only. You don't join the organization, and you don't get access to any other repo. Write access exists so you can review: changes to `main` still go through a reviewed PR, and your approval only counts for the portals you own.
